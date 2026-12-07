@@ -1,0 +1,54 @@
+/* VOICE: wordless until you touch it; an elevation drawing over still water.
+   IDEA: the hourglass again — pull one arm and it sinks for good, while the column pours through the waterline to stand again on the other side; a pull from there answers.
+   PICTURE: one twisting cor-ten column hung from its top arm, standing at the waterline, nothing yet below.
+   COLOUR: dust haze above, dark water below, the reflection as solid as the column; text light on the dark.
+   LAYOUT: one postcard-shaped frame, horizon across the middle; one passage at a time beside the column (below it on a tall screen). */
+:root{--surround:#888888;--haze:#3a3a3a;--ink:#ece8e3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--surround)}
+#stage{position:fixed;left:50%;top:50%;width:100vw;height:100vh;background:var(--haze);translate:-50% -50%;opacity:0;transition:opacity 1.2s ease;overflow:hidden}
+#stage.ready{opacity:1}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+#stage canvas.over{cursor:grab}
+#stage canvas.pulling{cursor:grabbing}
+#stage canvas.paused{cursor:pointer}
+#fly{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fly span{position:absolute;left:0;top:0;white-space:pre;font:400 clamp(15px,1.9vmin,18px)/1.65 Roboto,Arial,sans-serif;color:#f4f0eb;text-shadow:0 0 6px rgba(0,0,0,.7);will-change:transform,opacity}
+
+/* one passage at a time: beside the tower, or below it on a tall screen */
+/* the passage set on the picture itself, beside the column (below it on a tall screen), sized to fit whole */
+.text{position:absolute;right:4%;top:7%;bottom:7%;width:min(50ch,42%);margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  font:300 20px/1.55 Roboto,Arial,sans-serif;color:#f4f0eb;text-wrap:pretty;text-shadow:0 1px 14px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+#stage.tall .text{left:7%;right:7%;top:auto;bottom:4%;height:44%;width:auto}
+#falltext{top:4%;bottom:50%;width:min(72ch,63%)}   /* the answer, above the water */
+#stage.tall #falltext{top:4%;bottom:auto;height:40%;width:auto}
+#falltext.below{top:50%;bottom:4%}   /* when the column ends above, the answer goes on the empty side, below */
+#stage.tall #falltext.below{top:auto;bottom:4%}
+/* tall screens: both passages in the band under the hourglass */
+#stage.tall .text, #stage.tall #falltext, #stage.tall #falltext.below{left:6%;right:6%;top:61%;bottom:max(3%,env(safe-area-inset-bottom));height:auto;width:auto}
+#stage.phone{border-radius:0}
+.text.on{opacity:1;pointer-events:auto}
+.text p{margin:0 0 .75em}
+.text p:first-child::first-line{font-weight:400}
+.text p.by{font-style:italic;color:#b9b3ac;font-size:.85em;margin-top:.2em}
+.text .drop{align-self:flex-start;margin:.6em 0 0;font:500 15px/1 Roboto,Arial,sans-serif;color:var(--ink);background:transparent;
+  border:1px solid rgba(236,232,227,.6);border-radius:22px;height:44px;padding:0 22px;cursor:pointer;text-shadow:none}
+.text .drop:hover{background:rgba(236,232,227,.12)}.text .drop:focus-visible{outline:2px solid #ece8e3;outline-offset:3px}
+#hint{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;margin:0;font:400 15px/1.4 Roboto,Arial,sans-serif;
+  color:var(--ink);opacity:.85;transition:opacity .8s ease;pointer-events:none;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#hint.off{opacity:0}
+.xrail{position:fixed;z-index:5;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.xrail button{font:500 14px/1 Roboto,Arial,sans-serif;color:#1d1d1d;background:rgba(236,232,227,.85);border:0;border-radius:22px;
+  min-width:44px;height:44px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.xrail button:hover{background:#ece8e3}.xrail button:focus-visible{outline:2px solid #1d1d1d;outline-offset:2px}
+.xrail button[hidden]{display:none}
+.xinfo{position:fixed;z-index:6;left:50%;top:50%;translate:-50% -50%;width:min(420px,88vw);padding:22px 26px;border-radius:14px;
+  background:rgba(28,28,28,.94);color:var(--ink);font:400 15px/1.6 Roboto,Arial,sans-serif;display:none}
+.xinfo.on{display:block}.xinfo ul{margin:0;padding-left:1.1em}.xinfo li{margin:.4em 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the way back to the site: shown only when the piece runs inside it (explorations/…) */
+#back{display:inline-flex;align-items:center;gap:.6em;height:44px;padding:0 16px;font:500 14px/1 Roboto,Arial,sans-serif;color:#1d1d1d;background:rgba(236,232,227,.85);border-radius:22px;text-decoration:none}
+#back:hover,#back:focus-visible{background:#ece8e3;outline:none}
+#back[hidden]{display:none}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#888888" />
+    <title>Flux — Jenga</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="./assets/index.css?v=2b0483f2">
+    <!-- three.js r169 is kept in assets/three/, so the piece needs nothing from outside the site but its fonts -->
+    <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js","three/addons/":"./assets/three/addons/"}}</script>
+  </head>
+  <body>
+<div id="stage" aria-label="Turning Point standing in water: drag an arm along its length to pull it out; drag elsewhere to walk around.">
+  <div id="pulltext" class="text" aria-live="polite"></div>
+  <div id="falltext" class="text" aria-live="polite"></div>
+  <div id="fly" aria-hidden="true"></div>
+  <p id="hint">Pull an arm out</p>
+</div>
+<nav class="xrail" aria-label="Flux, Jenga">
+  <a id="back" href="../../index.html#explore" hidden><span aria-hidden="true">&larr;</span> Explore</a>
+  <button type="button" id="rebuild" hidden>Build again</button>
+  <button type="button" class="xhelp" aria-controls="howto" aria-label="How to use" title="How to use">?</button>
+</nav>
+<aside class="xinfo" id="howto" aria-label="How to use">
+  <ul>
+    <li>The column hangs from its top arm. Grab any other arm and drag it along its length: it is tight, and the column trembles.</li>
+    <li>Draw it out and it falls into the water and keeps falling, right through and out of the picture (from the column below, it falls the other way: up through the surface and out of the top). The rest of the column pours through the surface and closes up on the other side, without it.</li>
+    <li>A pull from above brings Babur's words; the next, from the column below, brings Humayun's answer. And so on, back and forth, one arm fewer each time.</li>
+    <li>When there is nothing left to pull, the sunken arms rise and it begins again.</li>
+    <li>Drag the empty space to walk around.</li>
+  </ul>
+</aside>
+<!-- shown only when the piece runs inside the Turning Point site (explorations/…) -->
+<script>if (/\/explorations\//.test(location.pathname)) document.getElementById("back").hidden = false;</script>
+<script src="./assets/frame.js?v=c5b7efc5"></script>
+<script type="module" src="./assets/main.js?v=c42ddfbe"></script>
+  </body>
+</html>
